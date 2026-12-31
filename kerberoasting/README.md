@@ -104,7 +104,7 @@ The filter is on `Service_Name`, not `Account_Name`. Filtering on the requesting
 
 - **RC4 only.** An attacker who requests AES tickets does not match the queries above. AES tickets are slower to crack, but a weak password can still be recovered. The [detection notes](detections/kerberoast-detection.md) include a volume-based query that does not depend on encryption type.
 - **Small sample.** The tuning is based on two events in a small lab. A real network would need a longer baseline.
-- **Filter changed after the screenshot.** Screenshot 06 shows an earlier filter on `Account_Name`. The current filter should give the same result on the two events in screenshot 05, but it has not been re-run yet.
+- **Filter changed after the screenshot.** Screenshot 06 shows an earlier filter on `Account_Name`. The current `Service_Name` filter was re-run on 31 December 2026 and gives the expected result — see the [SOC detection lab](../soc-detection-lab/detections/01-kerberoasting.md) for that evidence.
 - **RC4 cause not recorded.** Microsoft [made AES the default for service tickets in April 2026](https://support.microsoft.com/en-us/kb/5073381). Whether this domain controller issued RC4 because of its patch level or an explicit setting still needs to be checked.
 
 See [detections/kerberoast-detection.md](detections/kerberoast-detection.md) for the full detection notes and how to turn this into a scheduled alert.
