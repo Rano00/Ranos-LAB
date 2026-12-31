@@ -39,7 +39,7 @@ index=* source="WinEventLog:Security" EventCode=4769 Service_Name!="*$" Service_
 
 - The baseline and tuned queries miss Kerberoasting that uses AES tickets (`0x11` or `0x12`).
 - The volume query misses an attacker who requests one ticket at a time.
-- The tuned filter was chosen from two events, and the current `Service_Name` version has not been re-run in Splunk yet.
+- The tuned filter was chosen from two events. The current `Service_Name` version was re-run in Splunk on 31 December 2026 — see the [SOC detection lab](../../soc-detection-lab/detections/01-kerberoasting.md) for that evidence.
 
 ## Turning it into an alert
 
