@@ -37,6 +37,8 @@ The Splunk search then showed the matching 4769 events — `svc_sql` requested w
 
 The `Service_Name!="*$"` filter removes the one unrelated match seen in this lab (a workstation requesting a ticket for its own computer account). The filter is on `Service_Name`, not on the requesting account, so an attacker who operates from a computer account is still caught.
 
+> **Note:** The main Kerberoasting write-up says in a few places that this `Service_Name` version of the query "has not been re-run yet." It **was** re-run on 31 December 2026, and the screenshot above (`19-kerberoast-detection-tuned.png`) is that result. This supersedes those earlier notes.
+
 ## What it misses
 
 Requests that use **AES** tickets (`0x11` / `0x12`) do not match, because the search keys on RC4. AES tickets are slower to crack but a weak password can still fall. A volume-based variant (one account requesting many distinct SPNs) catches AES too, at the cost of more false positives.
